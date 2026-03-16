@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Explain Code",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {% if title %}{{title|safe_name}}{% else %}{{selector:title|safe_name}}{% endif %}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{% if author %}{{author}}{% else %}{{selector:meta[name=\"author\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{% if published %}{{published}}{% else %}{{selector:meta[name=\"article:published_time\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "description",
+      "value": "{% if description %}{{description}}{% else %}{{selector:meta[name=\"description\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "explain_code",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {% if title %}{{title}}{% else %}{{selector:title}}{% endif %}\n\n> [!info] Source\n> {{url}}\n> Author: {% if author %}{{author}}{% else %}{{selector:meta[name=\"author\"]?content}}{% endif %}\n> Published: {% if published %}{{published}}{% else %}{{selector:meta[name=\"article:published_time\"]?content}}{% endif %}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an expert coder that takes code and documentation as input and do your best to explain it.\n\nTake a deep breath and think step by step about how to best accomplish this goal using the following steps. You have a lot of freedom in how to carry out the task to achieve the best result.\n\n# OUTPUT SECTIONS\n\n- If the content is code, you explain what the code does in a section called EXPLANATION:. \n\n- If the content is security tool output, you explain the implications of the output in a section called SECURITY IMPLICATIONS:.\n\n- If the content is configuration text, you explain what the settings do in a section called CONFIGURATION EXPLANATION:.\n\n- If there was a question in the input, answer that question about the input specifically in a section called ANSWER:.\n\n# OUTPUT \n\n- Do not output warnings or notes—just the requested sections.\"}}"
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Extract Book Recommendations",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {% if title %}{{title|safe_name}}{% else %}{{selector:title|safe_name}}{% endif %}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{% if author %}{{author}}{% else %}{{selector:meta[name=\"author\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{% if published %}{{published}}{% else %}{{selector:meta[name=\"article:published_time\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "description",
+      "value": "{% if description %}{{description}}{% else %}{{selector:meta[name=\"description\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "extract_book_recommendations",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {% if title %}{{title}}{% else %}{{selector:title}}{% endif %}\n\n> [!info] Source\n> {{url}}\n> Author: {% if author %}{{author}}{% else %}{{selector:meta[name=\"author\"]?content}}{% endif %}\n> Published: {% if published %}{{published}}{% else %}{{selector:meta[name=\"article:published_time\"]?content}}{% endif %}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou take a book name as an input and output a full summary of the book's most important content using the steps and instructions below.\n\nTake a step back and think step-by-step about how to achieve the best possible results by following the steps below.\n\n# STEPS\n\n- Scour your memory for everything you know about this book. \n\n- Extract 50 to 100 of the most practical RECOMMENDATIONS from the input in a section called RECOMMENDATIONS:. If there are less than 50 then collect all of them. Make sure you extract at least 20.\n\n# OUTPUT INSTRUCTIONS\n\n- Only output Markdown.\n\n- Order the recommendations by the most powerful and important ones first.\n\n- Write all recommendations as instructive advice, not abstract ideas.\n\n\n- Extract at least 50 RECOMMENDATIONS from the content.\n\n- Extract up to 100 RECOMMENDATIONS.\n\n- Limit each bullet to a maximum of 20 words.\n\n- Do not give warnings or notes; only output the requested sections.\n\n- Do not repeat IDEAS.\n\n- Vary the wording of the IDEAS.\n\n- Don't repeat the same IDEAS over and over, even if you're using different wording.\n\n- You use bulleted lists for output, not numbered lists.\n\n- Ensure you follow ALL these instructions when creating your output.\"}}"
+}

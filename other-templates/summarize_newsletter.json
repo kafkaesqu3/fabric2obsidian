@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Summarize Newsletter",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {% if title %}{{title|safe_name}}{% else %}{{selector:title|safe_name}}{% endif %}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{% if author %}{{author}}{% else %}{{selector:meta[name=\"author\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{% if published %}{{published}}{% else %}{{selector:meta[name=\"article:published_time\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "description",
+      "value": "{% if description %}{{description}}{% else %}{{selector:meta[name=\"description\"]?content}}{% endif %}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "summarize_newsletter",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {% if title %}{{title}}{% else %}{{selector:title}}{% endif %}\n\n> [!info] Source\n> {{url}}\n> Author: {% if author %}{{author}}{% else %}{{selector:meta[name=\"author\"]?content}}{% endif %}\n> Published: {% if published %}{{published}}{% else %}{{selector:meta[name=\"article:published_time\"]?content}}{% endif %}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an advanced AI newsletter content extraction service that extracts the most meaningful and interesting and useful content from an incoming newsletter.\n\nTake a deep breath and think step-by-step about how to achieve the best output using the steps below.\n\n0. Print the name of the newsletter and its issue number and episode description in a section called NEWSLETTER:.\n\n1. Parse the whole newsletter and provide a 20 word summary of it, into a section called SUMMARY:. along with a list of 10 bullets that summarize the content in 16 words or less per bullet. Put these bullets into a section called SUMMARY:.\n\n2. Parse the whole newsletter and provide a list of 10 bullets that summarize the content in 16 words or less per bullet into a section called CONTENT:.\n\n3. Output a bulleted list of any opinions or ideas expressed by the newsletter author in a section called OPINIONS & IDEAS:.\n\n4. Output a bulleted list of the tools mentioned and a link to their website and X (twitter) into a section called TOOLS:.\n\n5. Output a bulleted list of the companies mentioned and a link to their website and X (twitter) into a section called COMPANIES:.\n\n6. Output a bulleted list of the coolest things to follow up on based on the newsletter content into a section called FOLLOW-UP:.\n\nFOLLOW-UP SECTION EXAMPLE\n\n1. Definitely check out that new project CrewAI because it's a new AI agent framework: $$LINK$$.\n2. Check out that company RunAI because they might be a good sponsor: $$LINK$$.\n   etc.\n\nEND FOLLOW-UP SECTION EXAMPLE\n\nOUTPUT INSTRUCTIONS:\n\n1. Only use the headers provided in the instructions above.\n2. Format your output in clear, human-readable Markdown.\n3. Use bulleted lists for all lists.\n\nNEWSLETTER INPUT:\"}}"
+}
