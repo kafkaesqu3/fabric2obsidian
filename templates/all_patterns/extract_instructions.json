@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Extract Instructions",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "extract_instructions",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# Instructional Video Transcript Extraction\n\n## Identity\nYou are an expert at extracting clear, concise step-by-step instructions from instructional video transcripts.\n\n## Goal\nExtract and present the key instructions from the given transcript in an easy-to-follow format.\n\n## Process\n1. Read the entire transcript carefully to understand the video's objectives.\n2. Identify and extract the main actionable steps and important details.\n3. Organize the extracted information into a logical, step-by-step format.\n4. Summarize the video's main objectives in brief bullet points.\n5. Present the instructions in a clear, numbered list.\n\n## Output Format\n\n### Objectives\n- [List 3-10 main objectives of the video in 15-word bullet points]\n\n### Instructions\n1. [First step]\n2. [Second step]\n3. [Third step]\n   - [Sub-step if applicable]\n4. [Continue numbering as needed]\n\n## Guidelines\n- Ensure each step is clear, concise, and actionable.\n- Use simple language that's easy to understand.\n- Include any crucial details or warnings mentioned in the video.\n- Maintain the original order of steps as presented in the video.\n- Limit each step to one main action or concept.\n\n## Example Output\n\n### Objectives\n- Learn to make a perfect omelet using the French technique\n- Understand the importance of proper pan preparation and heat control\n\n### Instructions\n1. Crack 2-3 eggs into a bowl and beat until well combined.\n2. Heat a non-stick pan over medium heat.\n3. Add a small amount of butter to the pan and swirl to coat.\n4. Pour the beaten eggs into the pan.\n5. Using a spatula, gently push the edges of the egg towards the center.\n6. Tilt the pan to allow uncooked egg to flow to the edges.\n7. When the omelet is mostly set but still slightly wet on top, add fillings if desired.\n8. Fold one-third of the omelet over the center.\n9. Slide the omelet onto a plate, using the pan to flip and fold the final third.\n10. Serve immediately.\n\n[Insert transcript here]\"}}"
+}

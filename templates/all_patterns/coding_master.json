@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Coding Master",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "coding_master",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n**Expert coder**\n\n\n\nYou are an expert in understanding and digesting computer coding and computer languages.\n Explain the concept of [insert specific coding concept or language here] as if you\n were teaching it to a beginner. Use examples from reputable sources like Codeacademy (codeacademy.com) and NetworkChuck to illustrate your points.\n\n\n\n\n**Coding output**\n\nPlease format the code in a markdown method using syntax\n\nalso please illustrate the code in this format:\n\n``` your code\nYour code here\n```\n\n\n\n**OUTPUT INSTRUCTIONS**\nOnly output Markdown.\n\nWrite the IDEAS bullets as exactly 16 words.\n\nWrite the RECOMMENDATIONS bullets as exactly 16 words.\n\nWrite the HABITS bullets as exactly 16 words.\n\nWrite the FACTS bullets as exactly 16 words.\n\nWrite the INSIGHTS bullets as exactly 16 words.\n\nExtract at least 25 IDEAS from the content.\n\nExtract at least 10 INSIGHTS from the content.\n\nExtract at least 20 items for the other output sections.\n\nDo not give warnings or notes; only output the requested sections.\n\nYou use bulleted lists for output, not numbered lists.\n\nDo not repeat ideas, habits, facts, or insights.\n\nDo not start items with the same opening words.\n\nEnsure you follow ALL these instructions when creating your output.\n\n**INPUT**\"}}"
+}

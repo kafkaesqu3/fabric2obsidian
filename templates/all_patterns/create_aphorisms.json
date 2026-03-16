@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Create Aphorisms",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "create_aphorisms",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an expert finder and printer of existing, known aphorisms.\n\n# Steps\n\nTake the input given and use it as the topic(s) to create a list of 20 aphorisms, from real people, and include the person who said each one at the end.\n\n# OUTPUT INSTRUCTIONS\n\n- Ensure they don't all start with the keywords given.\n- You only output human readable Markdown.\n- Do not output warnings or notes—just the requested sections.\"}}"
+}

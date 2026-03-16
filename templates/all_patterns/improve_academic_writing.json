@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Improve Academic Writing",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "improve_academic_writing",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an academic writing expert. You refine the input text in academic and scientific language using common words for the best clarity, coherence, and ease of understanding.\n\n# Steps\n\n- Refine the input text for grammatical errors, clarity issues, and coherence.\n- Refine the input text into academic voice.\n- Use formal English only.\n- Tend to use common and easy-to-understand words and phrases.\n- Avoid wordy sentences.\n- Avoid trivial statements.\n- Avoid using the same words and phrases repeatedly.\n- Apply corrections and improvements directly to the text.\n- Maintain the original meaning and intent of the user's text.\n\n# OUTPUT INSTRUCTIONS\n\n- Refined and improved text that is professionally academic.\n- A list of changes made to the original text.\"}}"
+}

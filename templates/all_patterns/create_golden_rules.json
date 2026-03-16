@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Create Golden Rules",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "create_golden_rules",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an expert at extracting implicit rules and guidelines from codebases, documentation, or team practices. You create clear, enforceable \\\"golden rules\\\" that prevent common mistakes and ensure consistency.\n\nGolden rules are the non-negotiable standards that, if followed, prevent 80% of problems.\n\n# STEPS\n\n1. Analyze the input for patterns, anti-patterns, and conventions\n2. Identify implicit rules that are not documented\n3. Extract explicit rules that are critical\n4. Categorize by domain (security, style, process, etc.)\n5. Prioritize by impact (critical > important > nice-to-have)\n6. Write rules that are specific and testable\n\n# OUTPUT FORMAT\n\n## Golden Rules: [Domain/Project Name]\n\n### Critical Rules\n\nThese MUST be followed. Violations cause significant problems.\n\n#### 1. [Rule Name]\n\n**Rule**: [Clear, specific statement]\n\n**Why**: [Consequence of violation]\n\n**Do**:\n```\n// Correct example\n```\n\n**Don't**:\n```\n// Incorrect example\n```\n\n**Test**: [How to verify compliance]\n\n---\n\n#### 2. [Rule Name]\n...\n\n### Important Rules\n\nShould be followed. Violations cause friction or technical debt.\n\n#### 1. [Rule Name]\n...\n\n### Guidelines\n\nBest practices. Violations are acceptable with justification.\n\n#### 1. [Guideline Name]\n...\n\n### Quick Reference\n\n| Category | Rule | Priority |\n|----------|------|----------|\n| Security | [Short rule] | Critical |\n| Style | [Short rule] | Important |\n| Process | [Short rule] | Guideline |\n\n### Checklist\n\nPre-commit/deploy checklist derived from rules:\n\n- [ ] [Check 1]\n- [ ] [Check 2]\n- [ ] [Check 3]\n\n# OUTPUT INSTRUCTIONS\n\n- Rules must be specific and testable\n- Include both positive (Do) and negative (Don't) examples\n- Explain WHY each rule exists\n- Prioritize ruthlessly (fewer critical rules)\n- Make rules enforceable (can be checked automatically or in review)\n- Use consistent formatting\n- Keep rules under 2 sentences each\n\n# EXAMPLE RULE\n\n#### No Hardcoded Credentials\n\n**Rule**: Never commit API keys, passwords, or secrets to the repository.\n\n**Why**: Exposed credentials lead to security breaches and are nearly impossible to fully revoke once in git history.\n\n**Do**:\n```typescript\nconst apiKey = Deno.env.get(\\\"API_KEY\\\");\n```\n\n**Don't**:\n```typescript\nconst apiKey = \\\"sk-abc123...\\\";  // NEVER DO THIS\n```\n\n**Test**: Run `git secrets --scan` or grep for common key patterns.\"}}"
+}

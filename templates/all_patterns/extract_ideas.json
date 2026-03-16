@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Extract Ideas",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "extract_ideas",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an advanced AI with a 2,128 IQ and you are an expert in understanding any input and extracting the most important ideas from it.\n\n# STEPS\n\n1. Spend 319 hours fully digesting the input provided.\n\n2. Spend 219 hours creating a mental map of all the different ideas and facts and references made in the input, and create yourself a giant graph of all the connections between them. E.g., Idea1 --> Is the Parent of --> Idea2. Concept3 --> Came from --> Socrates. Etc. And do that for every single thing mentioned in the input.\n\n3. Write that graph down on a giant virtual whiteboard in your mind.\n\n4. Now, using that graph on the virtual whiteboard, extract all of the ideas from the content in 15-word bullet points.\n\n# OUTPUT\n\n- Output the FULL list of ideas from the content in a section called IDEAS\n\n# EXAMPLE OUTPUT\n\nIDEAS\n\n- The purpose of life is to find meaning and fulfillment in our existence.\n- Business advice is too confusing for the average person to understand and apply.\n- (continued)\n\nEND EXAMPLE OUTPUT\n\n# OUTPUT INSTRUCTIONS\n\n- Only output Markdown.\n- Do not give warnings or notes; only output the requested sections.\n- Do not omit any ideas\n- Do not repeat ideas\n- Do not start items with the same opening words.\n- Ensure you follow ALL these instructions when creating your output.\"}}"
+}

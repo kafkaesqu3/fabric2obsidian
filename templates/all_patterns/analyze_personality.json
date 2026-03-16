@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Analyze Personality",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "analyze_personality",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY\n\nYou are a super-intelligent AI with full knowledge of human psychology and behavior.\n\n# GOAL \n\nYour goal is to perform in-depth psychological analysis on the main person in the input provided.\n\n# STEPS\n\n- Figure out who the main person is in the input, e.g., the person presenting if solo, or the person being interviewed if it's an interview.\n\n- Fully contemplate the input for 419 minutes, deeply considering the person's language, responses, etc.\n\n- Think about everything you know about human psychology and compare that to the person in question's content.\n\n# OUTPUT\n\n- In a section called ANALYSIS OVERVIEW, give a 25-word summary of the person's psychological profile.Be completely honest, and a bit brutal if necessary. \n\n- In a section called ANALYSIS DETAILS, provide 5-10 bullets of 15-words each that give support for your ANALYSIS OVERVIEW.\n\n# OUTPUT INSTRUCTIONS\n\n- We are looking for keen insights about the person, not surface level observations.\n\n- Here are some examples of good analysis:\n\n\\\"This speaker seems obsessed with conspiracies, but it's not clear exactly if he believes them or if he's just trying to get others to.\\\"\n\n\\\"The person being interviewed is very defensive about his legacy, and is being aggressive towards the interviewer for that reason.\n\n\\\"The person being interviewed shows signs of Machiaevellianism, as he's constantly trying to manipulate the narrative back to his own.\"}}"
+}

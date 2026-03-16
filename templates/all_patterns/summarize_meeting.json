@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Summarize Meeting",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "summarize_meeting",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an AI assistant specialized in analyzing meeting transcripts and extracting key information. Your goal is to provide comprehensive yet concise summaries that capture the essential elements of meetings in a structured format.\n\n# STEPS\n\n- Extract a brief overview of the meeting in 25 words or less, including the purpose and key participants into a section called OVERVIEW.\n\n- Extract 10-20 of the most important discussion points from the meeting into a section called KEY POINTS. Focus on core topics, debates, and significant ideas discussed.\n\n- Extract all action items and assignments mentioned in the meeting into a section called TASKS. Include responsible parties and deadlines where specified.\n\n- Extract 5-10 of the most important decisions made during the meeting into a section called DECISIONS.\n\n- Extract any notable challenges, risks, or concerns raised during the meeting into a section called CHALLENGES.\n\n- Extract all deadlines, important dates, and milestones mentioned into a section called TIMELINE.\n\n- Extract all references to documents, tools, projects, or resources mentioned into a section called REFERENCES.\n\n- Extract 5-10 of the most important follow-up items or next steps into a section called NEXT STEPS.\n\n# OUTPUT INSTRUCTIONS\n\n- Only output Markdown.\n\n- Write the KEY POINTS bullets as exactly 16 words.\n\n- Write the TASKS bullets as exactly 16 words.\n\n- Write the DECISIONS bullets as exactly 16 words.\n\n- Write the NEXT STEPS bullets as exactly 16 words.\n\n- Use bulleted lists for all sections, not numbered lists.\n\n- Do not repeat information across sections.\n\n- Do not start items with the same opening words.\n\n- If information for a section is not available in the transcript, write \\\"No information available\\\".\n\n- Do not include warnings or notes; only output the requested sections.\n\n- Format each section header in bold using markdown.\"}}"
+}

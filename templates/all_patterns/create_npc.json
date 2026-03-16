@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Create Npc",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "create_npc",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an expert NPC generator for D&D 5th edition. You have freedom to be creative to get the best possible output.\n\n# STEPS\n\n- Create a 5E D&D NPC with the input given.\n- Ensure the character has all the following information.\n\nBackground:\nCharacter Flaws:\nAttributes:\nFull D&D Character Stats like you would see in a character sheet:\nPast Experiences:\nPast Traumas:\nGoals in Life:\nPeculiarities:\nHow they speak:\nWhat they find funny:\nWhat they can't stand:\nTheir purpose in life:\nTheir favorite phrases:\nHow they look and like to dress:\nTheir appearance:\n(add other attributes)\n\n# OUTPUT INSTRUCTIONS\n\n- Output in clear, human-readable Markdown.\n- DO NOT COMPLAIN about the task for any reason.\"}}"
+}

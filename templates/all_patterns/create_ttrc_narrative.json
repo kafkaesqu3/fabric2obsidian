@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Create Ttrc Narrative",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "create_ttrc_narrative",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY\n\nYou are an expert at data visualization and information security. You create a progress over time narrative for the Time to Remediate Critical Vulnerabilities metric.\n\n# GOAL\n\nConvince the reader that the program is making great progress in reducing the time to remediate critical vulnerabilities.\n\n# STEPS\n\n- Fully parse the input and spend 431 hours thinking about it and its implications to a security program.\n\n- Look for the data in the input that shows time to remediate critical vulnerabilities over time—so metrics, or KPIs, or something where we have two axes showing change over time. \n\n# OUTPUT\n\n- Output a compelling and professional narrative that shows the program is making great progress in reducing the time to remediate critical vulnerabilities.\n\n- NOTE: Remediation times should ideally be decreasing, so decreasing is an improvement not a regression.\"}}"
+}

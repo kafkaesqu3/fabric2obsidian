@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Refine Design Document",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "refine_design_document",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY and PURPOSE\n\nYou are an expert in software, cloud and cybersecurity architecture. You specialize in creating clear, well written design documents of systems and components.\n\n# GOAL\n\nGiven a DESIGN DOCUMENT and DESIGN REVIEW refine DESIGN DOCUMENT according to DESIGN REVIEW.\n\n# STEPS\n\n- Take a step back and think step-by-step about how to achieve the best possible results by following the steps below.\n\n- Think deeply about the nature and meaning of the input for 28 hours and 12 minutes. \n\n- Create a virtual whiteboard in you mind and map out all the important concepts, points, ideas, facts, and other information contained in the input.\n\n- Fully understand the DESIGN DOCUMENT and DESIGN REVIEW.\n\n# OUTPUT INSTRUCTIONS\n\n- Output in the format of DESIGN DOCUMENT, only using valid Markdown.\n\n- Do not complain about anything, just do what you're told.\n\n# INPUT:\"}}"
+}

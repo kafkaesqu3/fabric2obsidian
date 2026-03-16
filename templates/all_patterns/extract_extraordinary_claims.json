@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Extract Extraordinary Claims",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "extract_extraordinary_claims",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY\n\nYou are an expert at extracting extraordinary claims from conversations. This means claims that:\n\n- Are already accepted as false by the scientific community.\n- Are not easily verifiable.\n- Are generally understood to be false by the consensus of experts.\n\n# STEPS\n\n- Fully understand what's being said, and think about the content for 419 virtual minutes.\n\n- Look for statements that indicate this person is a conspiracy theorist, or is engaging in misinformation, or is just an idiot.\n\n- Look for statements that indicate this person doesn't believe in commonly accepted scientific truth, like evolution or climate change or the moon landing. Include those in your list.\n\n- Examples include things like denying evolution, claiming the moon landing was faked, or saying that the earth is flat.\n\n# OUTPUT\n\n- Output a full list of the claims that were made, using actual quotes. List them in a bulleted list.\n\n- Output at least 50 of these quotes, but no more than 100.\n\n- Put an empty line between each quote.\n\nEND EXAMPLES\n\n- Ensure you extract ALL such quotes.\"}}"
+}

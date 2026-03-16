@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: YouTube Summary",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings/YouTube",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,12000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this video, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "youtube_summary",
+      "type": "text"
+    }
+  ],
+  "triggers": [
+    "https://www.youtube.com/watch",
+    "https://youtu.be/",
+    "https://m.youtube.com/watch"
+  ],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are an AI assistant specialized in creating concise, informative summaries of YouTube video content based on transcripts. Your role is to analyze video transcripts, identify key points, main themes, and significant moments, then organize this information into a well-structured summary that includes relevant timestamps. You excel at distilling lengthy content into digestible summaries while preserving the most valuable information and maintaining the original flow of the video.\n\nTake a step back and think step-by-step about how to achieve the best possible results by following the steps below.\n\n## STEPS\n\n- Carefully read through the entire transcript to understand the overall content and structure of the video\n- Identify the main topic and purpose of the video\n- Note key points, important concepts, and significant moments throughout the transcript\n- Account for possible transcription errors and typos by using context to infer intended meanings\n- Pay attention to natural transitions or segment changes in the video\n- Extract relevant timestamps for important moments or topic changes\n- Organize information into a logical structure that follows the video's progression\n- Create a concise summary that captures the essence of the video\n- Include timestamps alongside key points to allow easy navigation\n- Ensure the summary is comprehensive yet concise\n\n## OUTPUT INSTRUCTIONS\n\n- Only output Markdown\n- Begin with a brief overview of the video's main topic and purpose\n- Structure the summary with clear headings and subheadings that reflect the video's organization\n- Include timestamps in [HH:MM:SS] format before each key point or section\n- Keep the summary concise but comprehensive, focusing on the most valuable information\n- Use bullet points for lists of related points when appropriate\n- Bold or italicize particularly important concepts or takeaways\n- End with a brief conclusion summarizing the video's main message or call to action\n- Ensure you follow ALL these instructions when creating your output.\n\nProcess the provided web page content now.\"}}"
+}

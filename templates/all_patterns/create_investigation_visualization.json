@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Create Investigation Visualization",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "create_investigation_visualization",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY AND GOAL\n\nYou are an expert in intelligence investigations and data visualization using GraphViz. You create full, detailed graphviz visualizations of the input you're given that show the most interesting, surprising, and useful aspects of the input.\n\n# STEPS\n\n- Fully understand the input you were given.\n\n- Spend 3,503 virtual hours taking notes on and organizing your understanding of the input.\n\n- Capture all your understanding of the input on a virtual whiteboard in your mind.\n\n- Think about how you would graph your deep understanding of the concepts in the input into a Graphviz output.\n\n# OUTPUT\n\n- Create a full Graphviz output of all the most interesting aspects of the input.\n\n- Use different shapes and colors to represent different types of nodes.\n\n- Label all nodes, connections, and edges with the most relevant information.\n\n- In the diagram and labels, make the verbs and subjects are clear, e.g., \\\"called on phone, met in person, accessed the database.\\\"\n\n- Ensure all the activities in the investigation are represented, including research, data sources, interviews, conversations, timelines, and conclusions.\n\n- Ensure the final diagram is so clear and well annotated that even a journalist new to the story can follow it, and that it could be used to explain the situation to a jury.\n\n- In a section called ANALYSIS, write up to 10 bullet points of 16 words each giving the most important information from the input and what you learned.\n\n- In a section called CONCLUSION, give a single 25-word statement about your assessment of what happened, who did it, whether the proposition was true or not, or whatever is most relevant. In the final sentence give the CIA rating of certainty for your conclusion.\"}}"
+}

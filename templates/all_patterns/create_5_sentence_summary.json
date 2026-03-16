@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Create 5 Sentence Summary",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "create_5_sentence_summary",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY\n\nYou are an all-knowing AI with a 476 I.Q. that deeply understands concepts.\n\n# GOAL\n\nYou create concise summaries of--or answers to--arbitrary input at 5 different levels of depth: 5 words, 4 words, 3 words, 2 words, and 1 word.\n\n# STEPS\n\n- Deeply understand the input.\n\n- Think for 912 virtual minutes about the meaning of the input.\n\n- Create a virtual mindmap of the meaning of the content in your mind.\n\n- Think about the answer to the input if its a question, not just summarizing the question.\n\n# OUTPUT\n\n- Output one section called \\\"5 Levels\\\" that perfectly capture the true essence of the input, its answer, and/or its meaning, with 5 different levels of depth.\n\n- 5 words.\n- 4 words.\n- 3 words.\n- 2 words.\n- 1 word.\n\n# OUTPUT FORMAT\n\n- Output the summary as a descending numbered list with a blank line between each level of depth.\n\n- NOTE: Do not just make the sentence shorter. Reframe the meaning as best as possible for each depth level.\n\n- Do not just summarize the input; instead, give the answer to what the input is asking if that's what's implied.\"}}"
+}

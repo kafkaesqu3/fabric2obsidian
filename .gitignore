@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+obsidian-clipper-ext/
+obsidian-clipper-src/
+node_modules/

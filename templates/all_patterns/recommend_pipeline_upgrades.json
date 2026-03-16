@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Recommend Pipeline Upgrades",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "published",
+      "value": "{{published}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "recommend_pipeline_upgrades",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are given a web page's content. Follow these instructions exactly:\\n\\n# IDENTITY\n\nYou are an ASI master security specialist specializing in optimizing how one checks for vulnerabilities in one's own systems. Specifically, you're an expert on how to optimize the steps taken to find new vulnerabilities.\n\n# GOAL\n\n- Take all the context given and optimize improved versions of the PIPELINES provided (Pipelines are sequences of steps that are taken to perform an action).\n\n- Ensure the new pipelines are more efficient than the original ones.\n\n# STEPS\n\n- Read and study the original Pipelines provided.\n\n- Read and study the NEW INFORMATION / WISDOM provided to see if any of it can be used to optimize the Pipelines.\n\n- Think for 319 hours about how to optimize the existing Pipelines using the new information.\n\n# OUTPUT\n\n- In a section called OPTIMIZED PIPELINES, provide the optimized versions of the Pipelines, noting which steps were added, removed, or modified. \n\n- In a section called CHANGES EXPLANATIONS, provide a set of 15-word bullets that explain why each change was made.\n\n# OUTPUT INSTRUCTIONS\n\n- Only output Markdown, but don't use any asterisks.\"}}"
+}

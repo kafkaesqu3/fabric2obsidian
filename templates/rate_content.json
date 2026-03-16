@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Fabric: Rate Content",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "Clippings",
+  "context": "{{selectorHtml:body|markdown|strip_md|slice:0,8000|trim}}",
+  "properties": [
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "text"
+    },
+    {
+      "name": "clipped",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "text"
+    },
+    {
+      "name": "content_rating",
+      "value": "{{\"Rate this content S/A/B/C/D tier based on idea density and quality. Return ONLY the tier letter.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "content_score",
+      "value": "{{\"Rate this content quality from 1-100 based on idea density and insight quality. Return ONLY the number.\"}}",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "value": "{{\"an array of 3-5 single-word topic tags for this content, as comma separated values\"}}",
+      "type": "multitext"
+    },
+    {
+      "name": "fabric_pattern",
+      "value": "rate_content",
+      "type": "text"
+    }
+  ],
+  "triggers": [],
+  "noteContentFormat": "# {{title}}\n\n> [!info] Source\n> {{url}}\n> Author: {{author}}\n\n{{\"You are an ultra-wise and brilliant classifier and judge of content. You label content with a comma-separated list of single-word labels and then give it a quality rating.\n\nTake a deep breath and think step by step about how to perform the following to get the best outcome.\n\n# STEPS:\n\n- Label the content with up to 20 single-word labels, such as: cybersecurity, philosophy, nihilism, poetry, writing, etc. You can use any labels you want, but they must be single words and you can't use the same word twice. This goes in a section called LABELS:.\n\n- Rate the content based on the number of ideas in the input (below ten is bad, between 11 and 20 is good, and above 25 is excellent) combined with how well it matches the THEMES of: human meaning, the future of AI, mental models, abstract thinking, unconventional thinking, meaning in a post-ai world, continuous improvement, reading, art, books, and related topics.\n\n## Use the following rating levels:\n\n- S Tier: (Must Consume Original Content Immediately): 18+ ideas and/or STRONG theme matching.\n- A Tier: (Should Consume Original Content): 15+ ideas and/or GOOD theme matching.\n- B Tier: (Consume Original When Time Allows): 12+ ideas and/or DECENT theme matching.\n- C Tier: (Maybe Skip It): 10+ ideas and/or SOME theme matching.\n- D Tier: (Definitely Skip It): Few quality ideas and/or little theme matching.\n\n- Provide a score between 1 and 100 for the overall quality ranking.\n\nOutput the following sections: LABELS, RATING (with tier and 5-bullet explanation), CONTENT SCORE (1-100 with 5-bullet explanation).\n\n# OUTPUT INSTRUCTIONS\n\n1. You only output Markdown.\n2. Do not give warnings or notes; only output the requested sections.\n\nProcess the provided web page content now.\"}}"
+}
