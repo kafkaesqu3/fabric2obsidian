@@ -89,45 +89,78 @@ When you click "Interpret" in the Web Clipper, the entire fabric prompt is sent 
 - **Interpreter** enabled in Web Clipper settings with an AI provider configured (OpenAI, Anthropic, Ollama, etc.)
 - **Python 3.10+** (only for running the converter script)
 
-## Validate templates
+## Testing
+
+### 1. Validate template JSON (no dependencies)
 
 ```bash
-# Validate all templates
 python3 test_templates.py templates/
-
-# Validate a specific file
 python3 test_templates.py templates/summarize.json
 ```
 
-## E2E testing with headless browser
+### 2. Test with the Obsidian Web Clipper CLI (recommended)
 
-For automated testing with the actual extension loaded in a browser:
+The [obsidian-clipper repo](https://github.com/obsidianmd/obsidian-clipper) has a **built-in CLI** (`src/cli.ts`) that processes templates against HTML without a browser. This is the best way to test templates end-to-end:
 
 ```bash
-# Install dependencies
-pip install playwright
-playwright install chromium
-
-# Get the extension (build from source)
+# One-time setup: clone and build the CLI
 git clone https://github.com/obsidianmd/obsidian-clipper.git obsidian-clipper-src
-cd obsidian-clipper-src && npm install && npm run build:chrome
-cp -r dist ../obsidian-clipper-ext
+cd obsidian-clipper-src && npm install && npm run build:cli
 cd ..
 
-# Smoke test (verify extension loads)
+# Test all curated templates against a sample article
+./test_cli.sh
+
+# Test a single template
+./test_cli.sh templates/summarize.json
+
+# Point to an existing clone
+CLIPPER_DIR=/path/to/obsidian-clipper ./test_cli.sh
+```
+
+You can also use the CLI directly:
+
+```bash
+# Pipe HTML through a template
+node obsidian-clipper-src/dist/cli.js --html test_fixtures/sample_article.html -t templates/summarize.json
+
+# Clip a live URL
+node obsidian-clipper-src/dist/cli.js https://example.com -t templates/summarize.json -o output.md
+```
+
+### 3. Test with the Clipper API (programmatic)
+
+The clipper also exports a Node.js API for integration testing:
+
+```javascript
+import { clip } from 'obsidian-clipper/api';
+
+const result = await clip({ html, url, template, documentParser });
+console.log(result.noteName);    // formatted note name
+console.log(result.content);     // processed markdown body
+console.log(result.properties);  // frontmatter properties
+```
+
+### 4. E2E with Playwright (full browser extension)
+
+For testing the complete extension experience with the popup UI:
+
+```bash
+pip install playwright && playwright install chromium
+
+# Build the extension
+cd obsidian-clipper-src && npm run build:chrome
+cp -r dist ../obsidian-clipper-ext && cd ..
+
+# Smoke test / full test
 python3 test_e2e.py --smoke
-
-# Test a specific template
-python3 test_e2e.py --template templates/summarize.json --url https://paulgraham.com/greatwork.html
-
-# Test all curated templates
 python3 test_e2e.py --all
 
-# For CI (no display), use xvfb:
+# For CI (no display):
 xvfb-run python3 test_e2e.py --all
 ```
 
-**Note:** Chrome extensions don't work in true headless mode. For CI environments, use `xvfb-run` to provide a virtual framebuffer, or use the JSON validation tests (`test_templates.py`) which don't require a browser.
+**Note:** Chrome extensions don't work in true headless mode. Use `xvfb-run` for CI, or prefer the CLI approach above.
 
 ## Customization
 
